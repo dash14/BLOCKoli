@@ -5,6 +5,7 @@
     "helpers:pinGitHubActionDigests",
     "docker:pinDigests"
   ],
+  "timezone": "Asia/Tokyo",
   "schedule": ["* * * * 6"],
   "minimumReleaseAge": "14 days",
   "lockFileMaintenance": { "enabled": true, "schedule": ["* * * * 6"] },
