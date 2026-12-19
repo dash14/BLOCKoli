@@ -7,8 +7,6 @@ trustPolicy: no-downgrade
 trustPolicyExclude:
   # Backport release published by hand after 4.x moved to trusted publishing; @crxjs/vite-plugin pins it
   - rollup@2.80.0
-  # Backport release published by hand after 7.x started shipping provenance
-  - semver@6.3.1
 trustPolicyExcludePrune: true
 allowBuilds:
   '@parcel/watcher': false
