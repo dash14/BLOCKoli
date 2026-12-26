@@ -14,3 +14,10 @@ allowBuilds:
   esbuild: false
   unrs-resolver: false
 pmOnFail: download
+overrides:
+  # Patched releases that our dependencies' ranges do not reach yet. Drop each once nothing resolves an older one.
+  # @crxjs/vite-plugin 3.0.0 pins node-html-parser 7, whose css-select 5 asks for css-what 6
+  'css-what@<8.1.0': ^8.1.0
+  # quicktype's typescript-json-schema asks for glob 13, which brings minimatch 10
+  'glob@<14.0.6': ^14.0.6
+  'minimatch@<11.0.8': ^11.0.8
