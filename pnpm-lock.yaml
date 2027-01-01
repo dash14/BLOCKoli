@@ -287,7 +287,7 @@ importers:
         version: 0.5.8(eslint@10.17.0(supports-color@8.1.1))
       fast-check:
         specifier: ^4.9.0
-        version: 4.11.0
+        version: 4.11.1
       globals:
         specifier: ^17.7.0
         version: 17.15.0
@@ -1775,8 +1775,8 @@ packages:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
 
-  fast-check@4.11.0:
-    resolution: {integrity: sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA==}
+  fast-check@4.11.1:
+    resolution: {integrity: sha512-Kj5b8mS4aSm19XLX0jMewF+uixh57G8Uw2kE5vhjXETUuJzAQ6r3j3c3intUplKjbw4q8nq9UkBHeSHw4gw5tA==}
     engines: {node: '>=12.17.0'}
 
   fast-deep-equal@3.1.3:
@@ -4955,7 +4955,7 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  fast-check@4.11.0:
+  fast-check@4.11.1:
     dependencies:
       pure-rand: 8.4.2
 
