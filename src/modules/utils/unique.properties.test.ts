@@ -7,8 +7,8 @@ describe("unique (property-based)", () => {
     // Use a small range to ensure duplicates are reliably generated
     const intArb = fc.integer({ min: 0, max: 10 });
 
-    it("is idempotent", () => {
-      fc.assert(
+    it("is idempotent", async () => {
+      await fc.assert(
         fc.property(fc.array(intArb), (list) => {
           const once = unique(list);
           expect(unique(once)).toEqual(once);
@@ -16,16 +16,16 @@ describe("unique (property-based)", () => {
       );
     });
 
-    it("result is a subset of the input (length)", () => {
-      fc.assert(
+    it("result is a subset of the input (length)", async () => {
+      await fc.assert(
         fc.property(fc.array(intArb), (list) => {
           expect(unique(list).length).toBeLessThanOrEqual(list.length);
         })
       );
     });
 
-    it("contains all elements from the input", () => {
-      fc.assert(
+    it("contains all elements from the input", async () => {
+      await fc.assert(
         fc.property(fc.array(intArb), (list) => {
           const resultSet = new Set(unique(list));
           for (const item of list) {
@@ -35,8 +35,8 @@ describe("unique (property-based)", () => {
       );
     });
 
-    it("has no duplicate elements", () => {
-      fc.assert(
+    it("has no duplicate elements", async () => {
+      await fc.assert(
         fc.property(fc.array(intArb), (list) => {
           const result = unique(list);
           expect(new Set(result).size).toBe(result.length);
@@ -44,8 +44,8 @@ describe("unique (property-based)", () => {
       );
     });
 
-    it("preserves the order of first occurrences", () => {
-      fc.assert(
+    it("preserves the order of first occurrences", async () => {
+      await fc.assert(
         fc.property(fc.array(intArb), (list) => {
           const result = unique(list);
           // Verify each result element's position matches its first occurrence in the input
@@ -63,24 +63,24 @@ describe("unique (property-based)", () => {
   });
 
   describe("uniqueObjects", () => {
-    it("is idempotent", () => {
-      fc.assert(
+    it("is idempotent", async () => {
+      await fc.assert(
         fc.property(fc.array(fc.jsonValue()), (list) => {
           expect(uniqueObjects(uniqueObjects(list))).toEqual(uniqueObjects(list));
         })
       );
     });
 
-    it("result is a subset of the input (length)", () => {
-      fc.assert(
+    it("result is a subset of the input (length)", async () => {
+      await fc.assert(
         fc.property(fc.array(fc.jsonValue()), (list) => {
           expect(uniqueObjects(list).length).toBeLessThanOrEqual(list.length);
         })
       );
     });
 
-    it("contains all distinct JSON-serializable elements from the input", () => {
-      fc.assert(
+    it("contains all distinct JSON-serializable elements from the input", async () => {
+      await fc.assert(
         fc.property(fc.array(fc.jsonValue()), (list) => {
           const result = uniqueObjects(list);
           for (const item of list) {
@@ -91,8 +91,8 @@ describe("unique (property-based)", () => {
       );
     });
 
-    it("has no duplicate elements (by JSON.stringify)", () => {
-      fc.assert(
+    it("has no duplicate elements (by JSON.stringify)", async () => {
+      await fc.assert(
         fc.property(fc.array(fc.jsonValue()), (list) => {
           const result = uniqueObjects(list);
           const keys = result.map((v) => JSON.stringify(v));
@@ -101,8 +101,8 @@ describe("unique (property-based)", () => {
       );
     });
 
-    it("preserves the order of first occurrences", () => {
-      fc.assert(
+    it("preserves the order of first occurrences", async () => {
+      await fc.assert(
         fc.property(fc.array(fc.jsonValue()), (list) => {
           const result = uniqueObjects(list);
           // Each result element must be the first occurrence in the input with that key,
