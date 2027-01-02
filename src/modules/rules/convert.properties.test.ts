@@ -42,16 +42,16 @@ const storedRuleArb: fc.Arbitrary<StoredRule> = fc.record({
 });
 
 describe("convertToApiRule (property-based)", () => {
-  it("preserves the number of rules", () => {
-    fc.assert(
+  it("preserves the number of rules", async () => {
+    await fc.assert(
       fc.property(fc.array(storedRuleArb), (rules) => {
         expect(convertToApiRule(rules)).toHaveLength(rules.length);
       })
     );
   });
 
-  it("resourceTypes is always defined and non-empty", () => {
-    fc.assert(
+  it("resourceTypes is always defined and non-empty", async () => {
+    await fc.assert(
       fc.property(fc.array(storedRuleArb), (rules) => {
         const result = convertToApiRule(rules);
         for (const apiRule of result) {
@@ -62,8 +62,8 @@ describe("convertToApiRule (property-based)", () => {
     );
   });
 
-  it("empty or undefined resourceTypes is expanded to all RESOURCE_TYPES", () => {
-    fc.assert(
+  it("empty or undefined resourceTypes is expanded to all RESOURCE_TYPES", async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           storedRuleArb.map((rule) => ({
@@ -81,8 +81,8 @@ describe("convertToApiRule (property-based)", () => {
     );
   });
 
-  it("empty requestDomains, initiatorDomains, and requestMethods arrays are omitted from the API rule", () => {
-    fc.assert(
+  it("empty requestDomains, initiatorDomains, and requestMethods arrays are omitted from the API rule", async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           storedRuleArb.map((rule) => ({
@@ -107,8 +107,8 @@ describe("convertToApiRule (property-based)", () => {
     );
   });
 
-  it("urlFilter and regexFilter are never both set", () => {
-    fc.assert(
+  it("urlFilter and regexFilter are never both set", async () => {
+    await fc.assert(
       fc.property(fc.array(storedRuleArb), (rules) => {
         const result = convertToApiRule(rules);
         for (const apiRule of result) {
@@ -121,8 +121,8 @@ describe("convertToApiRule (property-based)", () => {
     );
   });
 
-  it("urlFilter with isRegexFilter=true is mapped to regexFilter", () => {
-    fc.assert(
+  it("urlFilter with isRegexFilter=true is mapped to regexFilter", async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           storedRuleArb.map((rule) => ({
@@ -147,8 +147,8 @@ describe("convertToApiRule (property-based)", () => {
     );
   });
 
-  it("urlFilter with isRegexFilter=false/undefined is kept as urlFilter", () => {
-    fc.assert(
+  it("urlFilter with isRegexFilter=false/undefined is kept as urlFilter", async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           storedRuleArb.chain((rule) =>
