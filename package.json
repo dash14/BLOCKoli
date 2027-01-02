@@ -85,7 +85,7 @@
     "npm-run-all2": "^9.0.2",
     "playwright": "1.66.1",
     "quicktype": "^26.0.0",
-    "sass-embedded": "^1.100.0",
+    "sass-embedded": "^2.0.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.62.1",
     "vite": "^8.3.0",
